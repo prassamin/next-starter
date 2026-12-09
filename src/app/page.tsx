@@ -1,29 +1,24 @@
 'use client';
-import { Button } from '@heroui/react';
 import Image from 'next/image';
-import { BiLoader } from 'react-icons/bi';
-
 import { useExecute } from '@/hooks/use-execute';
+import { api } from '@/lib/api';
+import { Button } from '@heroui/react';
 
 export default function Home() {
-  const s = [];
   const fn = async () => {
-    // throw new Error("idk")
-    return new Promise<{ name: string; pras: number }>((resolve) =>
-      setTimeout(() => resolve({ name: 'PRAS Samin', pras: 14 }), 3000),
+    const res = await api.get(
+      `https://api.restful-api.dev/objects/${Math.floor(Math.random() * 10) + 1}`,
     );
+    return res;
   };
-  const { execute, error, status, executeAsync, data, isLoading } = useExecute(
-    fn,
-    {
-      onSuccess(data) {
-        console.log(data);
-      },
-      onError(error) {
-        console.log(error);
-      },
+  const { execute, error, status, data } = useExecute(fn, {
+    onSuccess(data) {
+      console.log(data);
     },
-  );
+    onError(error) {
+      console.log(error);
+    },
+  });
   return (
     <div className='flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans wrap-break-word dark:bg-black'>
       <main className='flex w-full max-w-3xl flex-1 flex-col items-center justify-between bg-white/60 px-16 py-32 sm:items-start dark:bg-black'>
@@ -86,9 +81,8 @@ export default function Home() {
             Documentation
           </a>
         </div>
-        <Button isPending={isLoading} onPress={execute}>
-          {isLoading && <BiLoader className='animate-spin'></BiLoader>} Run
-        </Button>
+        <Button onPress={execute}>Execute</Button>
+        <div className='flex items-center gap-3'></div>
         <span>{error?.message ?? data?.name}</span>
         <span>{status}</span>
       </main>
