@@ -17,3 +17,9 @@
     url('/assets/new-tab.png') 10 10,
     pointer;
 }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
