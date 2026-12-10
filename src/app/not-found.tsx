@@ -4,7 +4,7 @@ import { LuArrowLeft } from 'react-icons/lu';
 import { Link } from '@/components/link';
 
 export const metadata: Metadata = {
-   title: {
+  title: {
     absolute: 'Page Not Found',
   },
   description: 'This page could not be found.',

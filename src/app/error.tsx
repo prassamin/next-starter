@@ -21,12 +21,7 @@ function Halftone500() {
       className='h-auto w-full max-w-3xl text-foreground select-none'
     >
       <defs>
-        <pattern
-          id={dotsId}
-          width='5'
-          height='5'
-          patternUnits='userSpaceOnUse'
-        >
+        <pattern id={dotsId} width='5' height='5' patternUnits='userSpaceOnUse'>
           <circle cx='2.5' cy='2.5' r='1' fill='currentColor' />
         </pattern>
 
