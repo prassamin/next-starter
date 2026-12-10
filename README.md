@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next Template
+
+A lean, production-ready **Next.js 16** starter template built with TypeScript, Tailwind CSS v4, HeroUI v3, Framer Motion, and Bun.
+
+## Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack, React Compiler)
+- **UI & Styling:** React 19, Tailwind CSS v4, HeroUI v3, Framer Motion, `@wrksz/themes`
+- **Progress & Icons:** `@bprogress/next`, `react-icons`
+- **Validation:** Zod
+- **Tooling:** Bun, ESLint (`eslint-plugin-better-tailwindcss`, `eslint-plugin-unused-imports`), Prettier (`prettier-plugin-tailwindcss`), Husky, `lint-staged`, Commitlint (`@commitlint/config-conventional`)
 
 ## Getting Started
 
-First, run the development server:
+Create a new project from this template:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun create next-app my-app -e https://github.com/prassamin/next-starter
+cd my-app
+cp .env.example .env
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Or if you cloned the repository directly:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+bun install
+cp .env.example .env
+bun dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Script                 | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| `bun dev`              | Start development server                        |
+| `bun run build`        | Build production bundle                         |
+| `bun start`            | Start production server                         |
+| `bun run typecheck`    | Run TypeScript typechecking (`tsc --noEmit`)    |
+| `bun run lint`         | Run ESLint on `src/`                            |
+| `bun run lint:fix`     | Auto-fix ESLint issues and format with Prettier |
+| `bun run format`       | Format codebase with Prettier                   |
+| `bun run format:check` | Check Prettier formatting                       |
+| `bun run check`        | Run `typecheck`, `lint`, and `format:check`     |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What's Included
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### App Router (`src/app/`)
 
-## Deploy on Vercel
+- `layout.tsx` — Root layout with Geist fonts, SEO metadata, viewport config, and `RootProvider`
+- `page.tsx` — Signature halftone dot-matrix landing page
+- `not-found.tsx` — Signature halftone `404` page
+- `error.tsx` & `global-error.tsx` — Route and root error boundaries with `retry()` and theme support
+- `robots.ts` & `sitemap.ts` — Dynamic `robots.txt` and `sitemap.xml` using `getOrigin()`
+- `api/health/route.ts` — Healthcheck endpoint
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Providers (`src/providers/`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `RootProvider` — Wraps `ThemeProvider`, `ConfirmProvider`, `ProgressProvider`, and `Toast.Provider`
+- `ConfirmProvider` (`useConfirm()`) — Imperative confirmation modal hook
+
+### Components (`src/components/`)
+
+- `Link` — Smart internal/external link (`_blank`, `noopener noreferrer`, `cursor-newtab`)
+- `CopyButton` — Bouncy Framer Motion copy-to-clipboard button with click ripple and self-drawing checkmark
+- `RippleButton` — HeroUI `Button` with Framer Motion press ripple
+- `ThemeToggle` — Hydration-safe theme switcher with circular View Transitions API sweep
+- `ConfirmModal` — Accessible confirmation dialog
+
+### Hooks (`src/hooks/`)
+
+- `useTheme` — Hydration-safe wrapper around `@wrksz/themes/client`
+- `useRouter` — Progress-bar-aware router wrapper with `auth`, `next`, `blank`, and `external` options
+- `useExecute` — Lifecycle execution hook (`isLoading`, `data`, `error`, `execute`, `executeAsync`, `reset`)
+- `useDebounce` / `useDebouncedValue` — SSR-safe debounce with `leading`, `trailing`, `maxWait`, `cancel`, `flush`, `isPending`
+- `useCopyToClipboard` — Clipboard API + fallback with auto-reset
+- `useMediaQuery` / `useBreakpoint` — SSR-safe `matchMedia` hooks via `useSyncExternalStore`
+- `useIsMobile` — Mobile viewport helper
+
+### Utilities & Config (`src/lib/`, `src/config/`, `src/proxy.ts`)
+
+- `api` / `request` / `ApiError` — Typed `fetch` wrapper with query params, timeout, JSON/FormData handling, and Next.js cache pass-through
+- `execute` — Framework-agnostic sync/async runner with `onStart`, `onSuccess`, `onError`, `onFinally`
+- `utils` — `cn`, `truncate`, `slugify`, `formatDate`, `formatRelativeTime`
+- `metatag` & `url` — Per-page SEO metadata builder and `getOrigin()` / `getCurrentUrl()` helpers
+- `route-matcher` & `proxy.ts` — Request header injection (`x-origin`, `x-current-url`) and route matching
+- `config/index.ts` & `config/env.ts` — App constants and Zod-validated environment variables
+
+## New Project Checklist
+
+1. Update `APP_NAME`, `PUBLISHER`, `CREATOR`, `CREATOR_LINK`, `META_DESCRIPTION`, and `META_KEYWORDS` in `src/config/index.ts`.
+2. Replace icons/manifest in `public/favicons/` and `public/assets/`.
+3. Add project environment variables to `.env.example` and `src/config/env.ts`.
+4. Replace `src/app/page.tsx` with your application home page.
+5. Run `bun run check && bun run build` before deploying.
