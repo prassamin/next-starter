@@ -11,7 +11,7 @@
     "lint:fix": "eslint src --fix && bun format",
     "format": "prettier -w .",
     "format:check": "prettier -c .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "check": "bun run typecheck && bun run lint && bun run format:check",
     "prepare": "husky"
   },
